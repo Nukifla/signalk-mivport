@@ -6,7 +6,12 @@
   "keywords": [
     "signalk-node-server-plugin",
     "signalk-category-plotter-extensions",
-    "signalk-category-chart-plotters"
+    "signalk-category-chart-plotters",
+    "poi",
+    "points-of-interest",
+    "marina",
+    "anchorage",
+    "freeboard-sk"
   ],
   "files": [
     "plugin",
@@ -37,7 +42,7 @@
     "screenshots": [
       "./docs/screenshots/1-map.jpg",
       "./docs/screenshots/2-place.jpg",
-      "./docs/screenshots/3-offline.jpg"
+      "./docs/screenshots/3-kinds.jpg"
     ],
     "appstore": {
       "displayName": "mivport",

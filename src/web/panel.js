@@ -162,10 +162,10 @@ async function renderResults(kindRow = null) {
 /** Centre the chart on a hit and show it in the place window. */
 async function openPlace(h) {
   const target = { id: h.id };
-  // The place window opens on the left: on a wide screen put the place
-  // ~260 px right of centre (at zoom 14) so it stays in sight.
+  // The place window opens on the right: on a wide screen put the place
+  // ~260 px left of centre (at zoom 14) so it stays in sight.
   const shift = has('windows') && screen.width >= 900 ? 260 * 360 / (256 * 2 ** 14) : 0;
-  await call('map.center', { position: [h.lon - shift, h.lat], zoom: 14 });
+  await call('map.center', { position: [h.lon + shift, h.lat], zoom: 14 });
   await openPlaceWindow(target, h.name ?? kindLabel(h.kind));
 }
 
@@ -177,7 +177,7 @@ export async function openPlaceWindow(target, title) {
   if (has('windows')) {
     await call('ui.openWindow', {
       panel: 'place', params: target, title, single: true, restoreKey: 'place', userClose: 'close',
-      geometry: { anchor: 'top-left', offset: { x: 64, y: 64 }, width: 460, height: 640, minWidth: 300, maxWidth: '95%', maxHeight: '92%' },
+      geometry: { anchor: 'top-right', offset: { x: 72, y: 64 }, width: 460, height: 640, minWidth: 300, maxWidth: '95%', maxHeight: '92%' },
     });
   } else {
     await call('ui.openPanel', { panel: 'place' });

@@ -65,14 +65,14 @@ function buildManifest () {
         default: true,
         icon: 'info',
         targets: [{ kind: 'overlayFeature', overlays: ['places'] }],
-        action: { type: 'openWindow', panel: 'place', userClose: 'close', single: true, restoreKey: 'place', geometry: { anchor: 'top-left', offset: { x: 64, y: 64 }, width: 460, height: 640, minWidth: 300, maxWidth: '95%', maxHeight: '92%' } }
+        action: { type: 'openWindow', panel: 'place', userClose: 'close', single: true, restoreKey: 'place', geometry: { anchor: 'top-right', offset: { x: 72, y: 64 }, width: 460, height: 640, minWidth: 300, maxWidth: '95%', maxHeight: '92%' } }
       },
       {
         id: 'add-place',
         title: 'Add mivport place here',
         icon: 'add_location',
         targets: ['position'],
-        action: { type: 'openWindow', panel: 'place', userClose: 'close', restoreKey: 'place', geometry: { anchor: 'top-left', offset: { x: 64, y: 64 }, width: 460, height: 640, minWidth: 300, maxWidth: '95%', maxHeight: '92%' } }
+        action: { type: 'openWindow', panel: 'place', userClose: 'close', restoreKey: 'place', geometry: { anchor: 'top-right', offset: { x: 72, y: 64 }, width: 460, height: 640, minWidth: 300, maxWidth: '95%', maxHeight: '92%' } }
       }
     ],
     background: [{ id: 'runtime', title: 'mivport runtime', type: 'iframe', url: `${BASE}/runtime.html` }]

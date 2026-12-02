@@ -1,9 +1,14 @@
 # signalk-mivport
 
 A [Signal K](https://signalk.org) server plugin that puts
-[mivport](https://mivport.nukifla.com) — harbours, anchorages and services
-for sailors, with reviews and photos — on Freeboard-SK (3.5.0+) and other
-chartplotters that speak the Plotter Extensions API.
+[mivport](https://mivport.nukifla.com) points of interest (POI) for sailors —
+harbours, marinas, anchorages, fuel, showers, pump-outs and other services,
+with reviews and photos — on Freeboard-SK (3.5.0+) and other chartplotters
+that speak the Plotter Extensions API.
+
+mivport is an open database: anyone can add and improve places, and the data
+is free to use under the ODbL (our own places plus OpenStreetMap). Edits,
+reviews and photos you make on board go back into it for everyone.
 
 - A map overlay of mivport places with per-kind icons, and a place window
   (details, reviews, photos, history, edit form) when you tap one.
@@ -83,19 +88,6 @@ node scripts/build-countries.mjs  # rebuilds plugin/data/countries.json.gz (from
 The HTTP contract between the plugin and its pages is in `SPEC.md`. Server
 code is a CommonJS port of the mivport client in mivnav
 (`backend/mivnav/features/poi/mivport/`).
-
-## Publishing
-
-`package.json` carries the keywords the App Store lists
-(`signalk-node-server-plugin`, `signalk-category-plotter-extensions`,
-`signalk-category-chart-plotters`). Bump the version, then:
-
-```sh
-npm publish
-```
-
-(`prepare` builds `public/` first; only `plugin/`, `public/`, the
-screenshots, `README.md` and `LICENSE` are published.)
 
 ## License
 
