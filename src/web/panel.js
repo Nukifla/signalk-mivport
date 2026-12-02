@@ -199,7 +199,7 @@ function showKinds() {
   };
   page(
     el('h3', {}, 'Groups on the chart'),
-    el('p', { class: 'muted' }, 'Zoomed out only some groups show: harbours always, anchoring from zoom 8, services from 10, the rest from 12–13.'),
+    el('p', { class: 'muted' }, 'Zoomed out only the main kinds show: marinas from zoom 7, harbours 8, anchorages 9, moorings and customs 10, fuel 11, boat services 12–13, shops and facilities 12–14, harbour offices, toilets and showers 14.'),
     el('div', { class: 'actions' },
       btn('eye', 'All', { class: 'small', onclick: () => setHidden([]) }),
       btn('eye-off', 'None', { class: 'small', onclick: () => setHidden(order) })),

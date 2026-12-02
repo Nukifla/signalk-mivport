@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // mivport place shapes and the map's groups — the pure, network-free half.
 // Ports mivnav backend/mivnav/features/poi/mivport/mapping.py (normalize) and
-// local.py (OSM refs); group colours/zooms from poi-testclient icons.js and
-// map.js (GROUP_COLORS, GROUP_ZOOMS).
+// local.py (OSM refs); group colours from poi-testclient icons.js; zooms per
+// kind from mivnav (KIND_ZOOMS).
 //
 // A place is kept in the API's shape (`/v1/places/{id}` → `feature`): a
 // GeoJSON Feature with OSM parts nested under `properties.osm`. Export lines
@@ -18,8 +18,19 @@ const GROUP_COLORS = {
   shore: '#c0266d',
   other: '#5b6470'
 }
-/** The zoom from which places of a group show (testclient GROUP_ZOOMS). */
-const GROUP_ZOOMS = { harbour: 0, anchoring: 8, service: 10, facility: 12, shore: 13, other: 13 }
+/** The zoom from which places of a kind show: mivnav's ranks
+ * (backend/mivnav/features/poi/tags.py POI_CATEGORIES min_zoom, plus
+ * mivport/mapping.py _OWN_MIN_ZOOM; harbour_office ranks as mivnav's
+ * harbourmaster, boat_shop as boat_dealer). Unknown kinds: 14. */
+const KIND_ZOOMS = {
+  marina: 7, harbour: 8, anchorage: 9, mooring: 10, customs: 10, fuel: 11,
+  slipway: 12, pump_out: 12, boat_hoist: 12, boatyard: 12, club: 12, water: 12, hospital: 12,
+  chandlery: 13, boat_shop: 13, supermarket: 13, pharmacy: 13, post_office: 13,
+  waste_disposal: 13, sailmaker: 13, electricity: 13,
+  harbour_office: 14, convenience: 14, bakery: 14, hardware: 14, laundry: 14, bank: 14,
+  atm: 14, restaurant: 14, cafe: 14, pub: 14, toilets: 14, showers: 14, other: 14
+}
+const minzoomFor = (kind) => KIND_ZOOMS[kind] ?? KIND_ZOOMS.other
 
 const OSM_REF_RE = /^osm:([nwr])([1-9][0-9]{0,18})$/
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
@@ -76,7 +87,7 @@ function rowOf (feature, groupOf) {
     id: p.id,
     kind: p.kind,
     grp: group,
-    minzoom: GROUP_ZOOMS[group] ?? GROUP_ZOOMS.other,
+    minzoom: minzoomFor(p.kind),
     name: p.name || null,
     source: p.source === 'core' ? 'core' : 'osm',
     lon,
@@ -98,7 +109,8 @@ function groupLookup (kindsBody) {
 
 module.exports = {
   GROUP_COLORS,
-  GROUP_ZOOMS,
+  KIND_ZOOMS,
+  minzoomFor,
   OSM_REF_RE,
   UUID_RE,
   isObj,

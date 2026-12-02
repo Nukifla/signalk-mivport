@@ -18,14 +18,12 @@ const OVERLAY = 'places';
 const ICONS = 'icons';
 const SOURCE = 'mivport';
 const POLL_MS = 15000;
-const GROUP_ZOOMS = { harbour: 0, anchoring: 8, service: 10, facility: 12, shore: 13, other: 13 };
 
 let client;
 const call = (method, params) => client.call(method, params).catch(e => { console.warn(method, e); return null; });
 const api = path => new URL(`api/${path}`, location.href);
 
 let hidden = [];
-let groupZooms = GROUP_ZOOMS;
 let placesVisible = true;
 let iconsOn = false;
 
@@ -59,7 +57,6 @@ async function poll() {
     const res = await fetch(api('status'), { credentials: 'same-origin', cache: 'no-cache' });
     if (res.ok) {
       const s = await res.json();
-      if (s.groupZooms) groupZooms = s.groupZooms;
       if (seq !== null && s.changeSeq !== seq) {
         await call('overlay.refresh', { overlayId: OVERLAY, source: SOURCE });
         redraw();
@@ -133,11 +130,12 @@ async function render(req) {
   const lw = v => v * (size / 24) / k; // its stroke widths, scaled with the icon
   ctx.lineCap = 'round';
   ctx.lineJoin = 'round';
-  // OSM-only places under ours.
-  points.sort((a, b) => (a.source === 'core') - (b.source === 'core'));
+  // Draw order: less prominent kinds (higher minzoom) first, so marinas and
+  // harbours end up on top (mivnav's ranks); OSM-only places under ours.
+  points.sort((a, b) => (b.minzoom ?? 14) - (a.minzoom ?? 14) || (a.source === 'core') - (b.source === 'core'));
   for (const p of points) {
     const group = p.group ?? 'other';
-    if (hidden.includes(group) || zoom < (groupZooms[group] ?? 13)) continue;
+    if (hidden.includes(group) || zoom < (p.minzoom ?? 14)) continue;
     let x = mercX(p.lon);
     // The box may run past ±180 (antimeridian): use the copy inside it.
     while (x < extent[0]) x += span;

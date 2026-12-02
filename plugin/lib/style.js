@@ -1,15 +1,18 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // The overlay's MapLibre style (SPEC "Map"): circles coloured by group from
-// poi-testclient icons.js GROUP_COLORS, shown from map.js GROUP_ZOOMS, minus
-// the groups in the `hidden` global state; names from z12.
+// poi-testclient icons.js GROUP_COLORS, each from its kind's zoom (mivnav's
+// ranks, tile property `minzoom`), minus the groups in the `hidden` global
+// state; names from z12. (Draw order is the icon overlay's job: a sort key
+// here risks the host skipping the layer, and these circles are the tap targets.)
 'use strict'
 
-const { GROUP_COLORS, GROUP_ZOOMS } = require('./mapping')
+const { GROUP_COLORS } = require('./mapping')
 
 function buildStyle (base, attribution) {
   const match = (table, fallback) => ['match', ['get', 'group'], ...Object.entries(table).flat(), fallback]
-  // Group min zoom: show when the zoom has reached the group's zoom.
-  const zoomFilter = ['>=', ['zoom'], match(GROUP_ZOOMS, GROUP_ZOOMS.other)]
+  // Kind min zoom (the tiles hold only what is due at their z; this keeps
+  // overzoomed and older tiles right too).
+  const zoomFilter = ['>=', ['zoom'], ['coalesce', ['get', 'minzoom'], 14]]
   const notHidden = ['!', ['in', ['get', 'group'], ['global-state', 'hidden']]]
   const filter = ['all', zoomFilter, notHidden]
   const icons = ['global-state', 'icons']

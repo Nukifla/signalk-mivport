@@ -171,6 +171,14 @@ class Store {
 
   has (id) { return !!this.db.prepare('SELECT 1 FROM places WHERE id = ?').get(id) }
 
+  /** Set every place's minzoom from its kind (cheap: one UPDATE per kind). */
+  rezoom (minzoomFor) {
+    const set = this.db.prepare('UPDATE places SET minzoom = ? WHERE kind = ? AND minzoom != ?')
+    for (const { kind } of this.db.prepare('SELECT DISTINCT kind FROM places').all()) {
+      const z = minzoomFor(kind); set.run(z, kind, z)
+    }
+  }
+
   /** Tile rows: not deleted, in the box, shown from zoom `z`. */
   inBbox (w, s, e, n, z) {
     return this.db.prepare(`SELECT id, kind, grp, name, source, lon, lat FROM places

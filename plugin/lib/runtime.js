@@ -17,7 +17,7 @@ const { makeArea } = require('./areas')
 const { Syncer } = require('./sync')
 const local = require('./local')
 const mvt = require('./mvt')
-const { groupLookup, rowOf, GROUP_ZOOMS } = require('./mapping')
+const { groupLookup, rowOf, KIND_ZOOMS, minzoomFor } = require('./mapping')
 
 const DEFAULTS = {
   mivportUrl: 'https://mivport.nukifla.com',
@@ -40,6 +40,7 @@ class Runtime {
     this._overlay = null
     this.client = new Client(() => this.options.mivportUrl, { now })
     this.store = new Store(dataDir)
+    this.store.rezoom(minzoomFor) // places stored before the zoom table changed
     this.outbox = new Outbox(dataDir, { now })
     this.account = new Account(dataDir, this.client, { now, log })
     this.registry = new Registry(dataDir, this.client)
@@ -206,7 +207,7 @@ class Runtime {
         x: px,
         y: py,
         id: mvt.numericId(r.id),
-        props: { id: r.id, kind: r.kind, group: r.grp, name: r.name || null, title: r.name || label(r.kind), source: r.source, local: r.local ? 1 : 0 }
+        props: { id: r.id, kind: r.kind, group: r.grp, minzoom: r.minzoom, name: r.name || null, title: r.name || label(r.kind), source: r.source, local: r.local ? 1 : 0 }
       }
     })
     return feats.length ? mvt.encodePointLayer('places', feats) : null
@@ -215,7 +216,7 @@ class Runtime {
   /**
    * The places in a lon/lat box at a (fractional) map zoom, for the icon
    * overlay the background runtime draws: what the tiles at that zoom hold.
-   * `[{id, kind, group, lon, lat, source, local}]`; west > east crosses ±180.
+   * `[{id, kind, group, minzoom, lon, lat, source, local}]`; west > east crosses ±180.
    */
   async points (w, s, e, n, zoom) {
     const z = Math.max(0, Math.min(14, Math.floor(zoom)))
@@ -226,7 +227,7 @@ class Runtime {
     const max = 2 ** z - 1
     for (let x = Math.max(0, x0); x <= Math.min(max, x1); x++) for (let y = Math.max(0, y0); y <= Math.min(max, y1); y++) tiles.push([x, y])
     const rows = await this.rowsIn(w, s, e, n, z, tiles.length <= 64 ? tiles : [])
-    return rows.map((r) => ({ id: r.id, kind: r.kind, group: r.grp, lon: r.lon, lat: r.lat, source: r.source, local: r.local ? 1 : 0 }))
+    return rows.map((r) => ({ id: r.id, kind: r.kind, group: r.grp, minzoom: r.minzoom, lon: r.lon, lat: r.lat, source: r.source, local: r.local ? 1 : 0 }))
   }
 
   // -- places ----------------------------------------------------------------
@@ -318,7 +319,7 @@ class Runtime {
       canWrite: level === 'readwrite' || level === 'admin',
       isAdmin: level === 'admin',
       changeSeq: this.changeSeq,
-      groupZooms: GROUP_ZOOMS
+      kindZooms: KIND_ZOOMS
     }
   }
 }
