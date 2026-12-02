@@ -1,6 +1,6 @@
 {
   "name": "signalk-mivport",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "mivport places (harbours, anchorages, services) on Freeboard-SK and other plotterExtensions chartplotters: offline downloads, reviews, photos and edits",
   "main": "plugin/index.js",
   "keywords": [
