@@ -1,0 +1,60 @@
+{
+  "name": "signalk-mivport",
+  "version": "0.1.0",
+  "description": "mivport places (harbours, anchorages, services) on Freeboard-SK and other plotterExtensions chartplotters: offline downloads, reviews, photos and edits",
+  "main": "plugin/index.js",
+  "keywords": [
+    "signalk-node-server-plugin",
+    "signalk-category-plotter-extensions",
+    "signalk-category-chart-plotters"
+  ],
+  "files": [
+    "plugin",
+    "public",
+    "!public/js/*.map",
+    "docs/screenshots",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test \"test/**/*.test.js\"",
+    "prepare": "node scripts/build.mjs"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "license": "GPL-2.0-only",
+  "devDependencies": {
+    "esbuild": "^0.27.0",
+    "express": "^4.21.2",
+    "signalk-plotterext-bus": "^0.5.0"
+  },
+  "signalk-plugin-enabled-by-default": false,
+  "signalk": {
+    "displayName": "mivport",
+    "appIcon": "assets/icon.png",
+    "screenshots": [
+      "./docs/screenshots/1-map.jpg",
+      "./docs/screenshots/2-place.jpg",
+      "./docs/screenshots/3-offline.jpg"
+    ],
+    "appstore": {
+      "displayName": "mivport",
+      "categories": [
+        "chart-plotters"
+      ],
+      "author": "Nukifla",
+      "description": "mivport places for sailors on your chart plotter, with offline downloads, reviews, photos and edits"
+    }
+  },
+  "author": "Nukifla",
+  "homepage": "https://github.com/Nukifla/signalk-mivport#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Nukifla/signalk-mivport.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Nukifla/signalk-mivport/issues"
+  }
+}
