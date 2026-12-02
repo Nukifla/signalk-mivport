@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-only
-// Ported from ../poi-testclient/photo.js; toBase64() added for the plugin's JSON upload.
+// Ported from mivport-client photo.js; toBase64() added for the plugin's JSON upload.
 // Turns a picked image into the two JPEGs the API takes (see the mivport
 // README, "Photos"): the server never decodes or resizes, so all image work
 // happens here.

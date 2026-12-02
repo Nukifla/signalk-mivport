@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: GPL-2.0-only
-// Place search, ported from ../poi-testclient/search.js. The plugin serves the
+// Place search, ported from mivport-client search.js. The plugin serves the
 // whole index (GET api/search-index), so the IndexedDB cache, export download
 // and change feed are gone; the matching (fold, tokens, ranking, kind and group
-// queries, plurals, distance hints) is the testclient's.
+// queries, plurals, distance hints) is mivport-client's.
 
 const MAX_RESULTS = 20;
 

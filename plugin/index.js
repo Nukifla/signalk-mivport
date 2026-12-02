@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // signalk-mivport — mivport places on Freeboard-SK through the Plotter
 // Extensions API: offline downloads, reviews, photos and edits that queue on
-// the boat and upload when online. See SPEC.md.
+// the boat and upload when online.
 //
 // Provider + asset mounting follow the reference extension signalk-poi-search
 // (plugin/index.js): everything browser-facing is a top-level app.use() route

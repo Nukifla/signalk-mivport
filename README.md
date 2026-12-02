@@ -85,11 +85,12 @@ npm run build     # bundles src/web into public/
 node scripts/build-countries.mjs  # rebuilds plugin/data/countries.json.gz (from mivnav's Natural Earth file)
 ```
 
-The HTTP contract between the plugin and its pages is in `SPEC.md`. Server
-code is a CommonJS port of the mivport client in mivnav
+Server code is a CommonJS port of the mivport client in mivnav
 (`backend/mivnav/features/poi/mivport/`).
 
 ## License
 
 GPL-2.0-only. Map data © OpenStreetMap contributors and © mivport
 contributors (ODbL); photos CC BY-SA 4.0 by their uploaders.
+Icons from [Lucide](https://lucide.dev) (ISC, see
+[LICENSE-lucide.txt](LICENSE-lucide.txt)).

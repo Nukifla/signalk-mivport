@@ -1,12 +1,11 @@
 // SPDX-License-Identifier: GPL-2.0-only
-// Ported from ../poi-testclient/icons.js (unchanged).
+// Ported from mivport-client's icons.js.
 // Icons for the client: one glyph per place kind, a few UI icons, and
 // helpers that turn them into inline SVG or a canvas Path2D.
 //
 // GLYPH SOURCE: Lucide (ISC license, https://lucide.dev), iconNode data copied
-// from lucide-solid 1.24.0 (../mivnav/frontend/node_modules/lucide-solid).
-// The kind choices follow ../mivnav (frontend/src/features/poi/icons.ts and
-// plugins/noforeignland/frontend/icons.ts). Lucide `polygon` nodes are
+// from lucide-solid 1.24.0 (licence in LICENSE-lucide.txt). The kind
+// choices follow mivnav's. Lucide `polygon` nodes are
 // rewritten as an equivalent path. The two "composed" glyphs below (mooring,
 // pump_out) are not Lucide icons but mivnav's own Lucide-weight drawings.
 //
@@ -415,7 +414,7 @@ const LUCIDE = {
   ],
 };
 
-// Composed in mivnav (plugins/noforeignland/frontend/icons.ts), Lucide weight.
+// Composed in mivnav, Lucide weight.
 const MOORING = [
   // a mooring ball with its pick-up ring, afloat on a wave
   ["circle", 12, 4, 2],
@@ -442,7 +441,7 @@ export const KIND_GLYPHS = {
   // service
   fuel: LUCIDE.fuel,
   harbour_office: LUCIDE.landmark, // mivnav's harbourmaster
-  customs: LUCIDE.stamp, // mivnav/NFL port_of_entry
+  customs: LUCIDE.stamp, // mivnav's port_of_entry
   pump_out: PUMP_OUT,
   waste_disposal: LUCIDE["trash-2"],
   slipway: LUCIDE["waves-ladder"],

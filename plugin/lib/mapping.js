@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // mivport place shapes and the map's groups — the pure, network-free half.
 // Ports mivnav backend/mivnav/features/poi/mivport/mapping.py (normalize) and
-// local.py (OSM refs); group colours from poi-testclient icons.js; zooms per
+// local.py (OSM refs); group colours from mivport-client icons.js; zooms per
 // kind from mivnav (KIND_ZOOMS).
 //
 // A place is kept in the API's shape (`/v1/places/{id}` → `feature`): a

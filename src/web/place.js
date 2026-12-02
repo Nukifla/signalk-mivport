@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // One place, in a window (or panel): ported from the place panel of
-// ../poi-testclient/app.js (renderPlace, reviews, photos and their viewer,
+// mivport-client app.js (renderPlace, reviews, photos and their viewer,
 // banner, delete/restore, removal requests, history). The details and the
 // edit form are form.js; photos are prepared in the browser by photo.js.
 // Everything goes through the plugin (api/...), which queues writes in its

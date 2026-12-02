@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-only
-// The HTTP contract (SPEC.md "HTTP contract") as an express Router, mounted
+// The plugin's HTTP API as an express Router, mounted
 // at BASE. Port of mivnav backend/mivnav/features/poi/mivport/routes.py.
 //
 // Auth: Signal K's global http_authorize middleware sets `req.skPrincipal`

@@ -126,7 +126,7 @@ class Runtime {
     return this.source.removeArea(id)
   }
 
-  /** What is downloaded and how much space it takes (SPEC "Storage"). */
+  /** What is downloaded and how much space it takes. */
   storage () {
     const u = this.store.usage()
     let free = null
@@ -324,7 +324,7 @@ class Runtime {
   }
 }
 
-/** An outbox item as the pages see it (SPEC "Contract changes"). */
+/** An outbox item as the pages see it. */
 function publicItem (i, nameOf = () => null) {
   return {
     id: i.id,

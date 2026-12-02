@@ -1,5 +1,5 @@
 /* SPDX-License-Identifier: GPL-2.0-only */
-/* mivport extension pages. Ported from ../poi-testclient/style.css: the default
+/* mivport extension pages. Ported from mivport-client style.css: the default
  * (light) and Coastal Dark tokens become [data-scheme=light|dark], plus a dim
  * red night palette; map, bar, phone-sheet, theme and PWA rules dropped. */
 
@@ -30,7 +30,7 @@
   color-scheme: light;
 }
 
-/* dark: the testclient's Coastal Dark */
+/* dark: mivport-client's Coastal Dark */
 :root[data-scheme=dark] {
   color-scheme: dark;
   --check-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23202124' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");

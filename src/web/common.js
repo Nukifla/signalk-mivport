@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Shared by the extension pages: DOM helpers, toast and guards (ported from
-// ../poi-testclient/app.js), the plugin API (api/...), the bus connection and
+// mivport-client app.js), the plugin API (api/...), the bus connection and
 // the host's colour scheme / night mode.
 
 import { connectExtension } from 'signalk-plotterext-bus/extension';

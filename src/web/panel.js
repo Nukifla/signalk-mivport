@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // The mivport panel (keepAlive, in the host's drawer): Search · Kinds ·
 // Offline · Account · Uploads. Search ports the dropdown of
-// ../poi-testclient/app.js (renderResults, kindRows, nearestOf) over
+// mivport-client app.js (renderResults, kindRows, nearestOf) over
 // api/search-index; Kinds ports showKinds() but hides whole groups through the
 // overlay's `hidden` runtime variable.
 

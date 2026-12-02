@@ -5,7 +5,7 @@
 //
 // Icons: a data overlay can't draw icon-image (hosts treat sprites/images as
 // optional; Freeboard-SK 3.5.0 skips such layers), so with `overlays.image`
-// this runtime draws the testclient's glyphs (poi-testclient map.js
+// this runtime draws mivport-client's glyphs (mivport-client map.js
 // glyphImage: the kind's Lucide glyph in its group colour over a white halo)
 // into the `icons` image overlay, and sets the places overlay's `icons` state
 // so its circles turn into near-invisible tap targets under them. Without
@@ -96,7 +96,7 @@ const R = 6378137;
 const mercX = lon => R * lon * Math.PI / 180;
 const mercY = lat => R * Math.log(Math.tan(Math.PI / 4 + Math.max(-85.06, Math.min(85.06, lat)) * Math.PI / 360));
 
-/** Icon box in CSS px at a map zoom, like the testclient's iconSize(). */
+/** Icon box in CSS px at a map zoom, like mivport-client's iconSize(). */
 function iconPx(zoom) {
   const stops = [[5, 13], [10, 18], [13, 22], [16, 25]];
   if (zoom <= stops[0][0]) return stops[0][1];
@@ -126,7 +126,7 @@ async function render(req) {
   const sy = height / (extent[3] - extent[1]);
   const span = 2 * Math.PI * R;
   const size = iconPx(zoom) * ratio;
-  const k = size * (20 / 24) / 24; // the glyph fills 20 of 24, as the testclient's
+  const k = size * (20 / 24) / 24; // the glyph fills 20 of 24, as mivport-client's
   const lw = v => v * (size / 24) / k; // its stroke widths, scaled with the icon
   ctx.lineCap = 'round';
   ctx.lineJoin = 'round';

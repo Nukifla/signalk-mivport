@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
-// The overlay's MapLibre style (SPEC "Map"): circles coloured by group from
-// poi-testclient icons.js GROUP_COLORS, each from its kind's zoom (mivnav's
+// The overlay's MapLibre style: circles coloured by group from
+// mivport-client icons.js GROUP_COLORS, each from its kind's zoom (mivnav's
 // ranks, tile property `minzoom`), minus the groups in the `hidden` global
 // state; names from z12. (Draw order is the icon overlay's job: a sort key
 // here risks the host skipping the layer, and these circles are the tap targets.)

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-only
-// Ported from ../poi-testclient/form.js. Changes: no MapLibre; the position is
+// Ported from mivport-client form.js. Changes: no MapLibre; the position is
 // picked with the host's map.pick / map centre (app.pickPosition, app.mapCenter),
 // and a save queues an outbox edit (app.submitEdit, app.afterEdit).
 // The place form (create / edit) and the place's details in the panel.

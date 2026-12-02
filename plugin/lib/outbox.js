@@ -9,7 +9,7 @@
 // photo_delete, removal. States: pending → sending → done | failed (kept with
 // its error until discarded) — back to pending when the upload didn't get through.
 //
-// Queueing rules (mivnav docs/architecture/mivport-editing.md):
+// Queueing rules:
 // - one pending edit per place: a modify merges into the place's pending,
 //   never-sent create/modify; a sent item is frozen, a later edit queues behind;
 // - editing an OSM-only place (osm:n123) is a create with a new uuid and
